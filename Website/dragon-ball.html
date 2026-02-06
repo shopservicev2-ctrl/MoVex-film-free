@@ -1,0 +1,42 @@
+<?php include("anti-vpn.php"); ?>
+<!DOCTYPE    html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html" class="back-button">Retour</a>
+    <img src="Interface/Dragon Ball Interface.png" alt="Dragon Ball Interface" style="display: block; margin: 0 auto; width: 100%; max-width: 800px; height: auto;">
+    <div class="episode-selector" style="margin-top: 150px;">
+        <select id="episodeSelect" onchange="chooseEpisode()">
+            <!-- Options will be added by JavaScript -->
+        </select>
+    </div>
+    <iframe id="episodeVideo" width="640" height="360" src="http://video.sibnet.ru/shell.php?videoid=5295592&share=1" frameborder="0" scrolling="no" allowfullscreen style="display: block; margin: 0 auto;"></iframe>
+    <script>
+        const episodeSelect = document.getElementById('episodeSelect');
+        const episodeVideo = document.getElementById('episodeVideo');
+        const episodes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 38, 52, 61, 66, 69, 70, 74, 75, 85, 86, 88, 129, 134, 139, 143, 145, 151];
+        const videoids = [5295592, 5295594, 5295595, 5295596, 5295597, 5295598, 5295599, 5295600, 5295601, 5295603, 5295632, 5295647, 5295657, 5295665, 5295670, 5295671, 5295675, 5295676, 5295689, 5295690, 5295692, 5295738, 5295744, 5295751, 5295756, 5295758, 5295766];
+        episodes.forEach(ep => {
+            const option = document.createElement('option');
+            option.value = ep;
+            option.textContent = `Épisode ${ep}`;
+            episodeSelect.appendChild(option);
+        });
+        function chooseEpisode() {
+            const selectedEp = parseInt(episodeSelect.value);
+            if (selectedEp) {
+                const index = episodes.indexOf(selectedEp);
+                if (index !== -1) {
+                    const videoid = videoids[index];
+                    episodeVideo.src = `http://video.sibnet.ru/shell.php?videoid=${videoid}&share=1`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
